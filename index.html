@@ -1,0 +1,3075 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Партнёрство по тахографии — два формата сотрудничества — FTNET</title>
+  <meta name="description" content="Два формата партнёрства FTNET по тахографии: Калибровочная точка (вход 1 500 ₽, роялти 700 ₽) и Региональное партнёрство (пакеты 40–50 и 100 тыс. ₽, роялти 12%, защита города от 1 млн ₽/мес).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0e0f11;
+      --bg-alt: #131518;
+      --surface: #17191d;
+      --surface-2: #1e2127;
+      --surface-3: #262a32;
+      --ink: #f3f4f6;
+      --ink-secondary: #c8cdd6;
+      --muted: #949ba8;
+      --line: #282c35;
+      --line-strong: #3a404d;
+
+      /* Brand crimson (Regional Partnership & core FTNET) */
+      --red: #d91c24;
+      --red-bright: #ff3b45;
+      --red-soft: rgba(217, 28, 36, 0.14);
+      --red-border: rgba(255, 59, 69, 0.42);
+
+      /* Calibration instrument amber (Calibration Point) */
+      --amber: #e2a43b;
+      --amber-bright: #f4be5e;
+      --amber-soft: rgba(226, 164, 59, 0.13);
+      --amber-border: rgba(226, 164, 59, 0.42);
+
+      /* Status accents for visual clarity */
+      --ok: #38b87c;
+      --ok-soft: rgba(56, 184, 124, 0.14);
+      --steel: #68778d;
+
+      --font-body: 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      --font-display: 'Oswald', 'Arial Narrow', 'Roboto Condensed', Arial, sans-serif;
+
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+
+      --container: 1280px;
+      --gutter: clamp(18px, 3.6vw, 48px);
+      --header-h: 72px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-h) + 20px);
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, p, ul, ol, dl, dd, figure {
+      margin: 0;
+    }
+
+    ul, ol {
+      padding: 0;
+      list-style: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid #ffffff;
+      outline-offset: 3px;
+    }
+
+    .num {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 16px;
+      z-index: 200;
+      background: #ffffff;
+      color: #0e0f11;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+    }
+    .skip-link:focus {
+      top: 16px;
+    }
+
+    .wrap {
+      width: min(var(--container), calc(100% - 2 * var(--gutter)));
+      margin-inline: auto;
+    }
+
+    /* ================= HEADER ================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      height: var(--header-h);
+      background: rgba(14, 15, 17, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 3px;
+      font: 700 28px/1 var(--font-body);
+      letter-spacing: -0.06em;
+      color: var(--ink);
+      flex: none;
+    }
+
+    .brand-dot {
+      display: inline-block;
+      width: 0.24em;
+      height: 0.24em;
+      background: var(--red);
+      box-shadow: 0 0 12px rgba(217, 28, 36, 0.65);
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .header-nav a {
+      font-size: 14px;
+      color: var(--ink-secondary);
+      padding: 6px 0;
+      position: relative;
+      transition: color 0.18s ease;
+    }
+
+    .header-nav a:hover,
+    .header-nav a.is-active {
+      color: var(--ink);
+    }
+
+    .header-nav a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 2px;
+      background: var(--red-bright);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.2s ease;
+    }
+
+    .header-nav a.is-active::after,
+    .header-nav a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 8px 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    /* ================= BUTTONS ================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 20px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line-strong);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.2;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-3);
+      border-color: #5b6375;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-red {
+      background: var(--red);
+      border-color: var(--red);
+      color: #ffffff;
+    }
+
+    .btn-red:hover {
+      background: #c0151c;
+      border-color: var(--red-bright);
+    }
+
+    .btn-amber {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #14120c;
+      font-weight: 600;
+    }
+
+    .btn-amber:hover {
+      background: var(--amber-bright);
+      border-color: var(--amber-bright);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--line-strong);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 7px 14px;
+      font-size: 13px;
+    }
+
+    /* ================= HERO & SPLIT OFFER BOARD ================= */
+    .hero {
+      position: relative;
+      padding: clamp(28px, 4vw, 48px) 0 clamp(44px, 5vw, 68px);
+      border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(640px 320px at 82% 8%, rgba(217, 28, 36, 0.12), transparent 70%),
+        radial-gradient(540px 300px at 14% 12%, rgba(226, 164, 59, 0.08), transparent 70%),
+        linear-gradient(180deg, #111317 0%, var(--bg) 100%);
+      overflow: hidden;
+    }
+
+    /* Subtle technical instrumentation grid backdrop */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.024) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.65) 0%, transparent 82%);
+      pointer-events: none;
+    }
+
+    .hero-head {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 24px 48px;
+      align-items: end;
+      margin-bottom: clamp(24px, 3.2vw, 36px);
+    }
+
+    .hero-head h1 {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: clamp(36px, 4.6vw, 64px);
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+
+    .hero-lead {
+      font-size: clamp(15px, 1.2vw, 17px);
+      color: var(--ink-secondary);
+      line-height: 1.6;
+      max-width: 54ch;
+    }
+
+    .hero-lead-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    /* Split Offer Board — the core hero focal point */
+    .offer-board {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .format-panel {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .format-panel--calibration {
+      border-top: 3px solid var(--amber);
+    }
+
+    .format-panel--regional {
+      border-top: 3px solid var(--red-bright);
+    }
+
+    .format-panel.is-highlighted-cal {
+      border-color: var(--amber);
+      box-shadow: 0 0 0 1px var(--amber), 0 18px 42px -18px rgba(226, 164, 59, 0.3);
+    }
+
+    .format-panel.is-highlighted-reg {
+      border-color: var(--red-bright);
+      box-shadow: 0 0 0 1px var(--red-bright), 0 18px 42px -18px rgba(255, 59, 69, 0.32);
+    }
+
+    .format-panel-top {
+      padding: 24px 26px 20px;
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      gap: 10px;
+    }
+
+    .format-panel--calibration .format-panel-top {
+      background: linear-gradient(135deg, rgba(226, 164, 59, 0.08) 0%, transparent 65%);
+    }
+
+    .format-panel--regional .format-panel-top {
+      background: linear-gradient(135deg, rgba(217, 28, 36, 0.11) 0%, transparent 65%);
+    }
+
+    .format-badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .format-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .format-pill--amber {
+      background: var(--amber-soft);
+      color: var(--amber-bright);
+      border: 1px solid var(--amber-border);
+    }
+
+    .format-pill--red {
+      background: var(--red-soft);
+      color: #ff7b82;
+      border: 1px solid var(--red-border);
+    }
+
+    .format-pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .format-scope {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .format-panel-top h2 {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: clamp(28px, 2.5vw, 38px);
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+    }
+
+    .format-desc {
+      font-size: 14px;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+      max-width: 56ch;
+    }
+
+    /* Key KPI strip inside each format card */
+    .format-kpis {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-bottom: 1px solid var(--line);
+    }
+
+    .format-kpi {
+      padding: 16px 26px;
+      display: grid;
+      gap: 4px;
+    }
+
+    .format-kpi + .format-kpi {
+      border-left: 1px solid var(--line);
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .kpi-val {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: clamp(24px, 2.2vw, 32px);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+
+    .format-panel--calibration .kpi-val--accent {
+      color: var(--amber-bright);
+    }
+
+    .format-panel--regional .kpi-val--accent {
+      color: #ff6b72;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* Key specification rows aligned across both cards */
+    .format-specs {
+      padding: 16px 26px;
+      display: grid;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .spec-row {
+      display: grid;
+      grid-template-columns: 138px minmax(0, 1fr);
+      gap: 12px;
+      font-size: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+    }
+
+    .spec-row:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .spec-key {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .spec-val {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .spec-val small {
+      display: block;
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .format-panel-foot {
+      padding: 18px 26px 22px;
+      background: rgba(255, 255, 255, 0.015);
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .format-foot-note {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* ================= SECTIONS GENERAL ================= */
+    .section {
+      padding: clamp(52px, 6vw, 88px) 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section--alt {
+      background: var(--bg-alt);
+    }
+
+    .section-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 18px 48px;
+      align-items: end;
+      margin-bottom: clamp(28px, 3.6vw, 44px);
+    }
+
+    .section-header--stack {
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 760px;
+    }
+
+    .section-header h2 {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: clamp(30px, 3.3vw, 46px);
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      text-wrap: balance;
+    }
+
+    .section-header p {
+      color: var(--ink-secondary);
+      font-size: 15px;
+      line-height: 1.65;
+      max-width: 60ch;
+    }
+
+    /* ================= SCENARIO MATCHER ================= */
+    .scenario-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .scenario-btn {
+      text-align: left;
+      padding: 20px 22px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      display: grid;
+      gap: 8px;
+      align-content: start;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .scenario-btn:hover {
+      background: var(--surface-2);
+      border-color: var(--line-strong);
+    }
+
+    .scenario-btn[aria-pressed="true"] {
+      background: var(--surface-2);
+    }
+
+    .scenario-btn[data-rec="cal"][aria-pressed="true"] {
+      border-color: var(--amber);
+      box-shadow: inset 0 2px 0 var(--amber);
+    }
+
+    .scenario-btn[data-rec="reg"][aria-pressed="true"] {
+      border-color: var(--red-bright);
+      box-shadow: inset 0 2px 0 var(--red-bright);
+    }
+
+    .scenario-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .scenario-sub {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .scenario-result {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: 24px 36px;
+      align-items: center;
+    }
+
+    .scenario-result--amber {
+      border-left: 4px solid var(--amber);
+    }
+
+    .scenario-result--red {
+      border-left: 4px solid var(--red-bright);
+    }
+
+    .scenario-result h3 {
+      font-family: var(--font-display);
+      font-size: clamp(24px, 2.2vw, 32px);
+      font-weight: 500;
+      line-height: 1.15;
+      margin: 8px 0 10px;
+    }
+
+    .scenario-result p {
+      color: var(--ink-secondary);
+      font-size: 14px;
+      line-height: 1.6;
+      max-width: 66ch;
+    }
+
+    .scenario-caveat {
+      margin-top: 12px;
+      padding: 12px 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    .scenario-caveat strong {
+      color: var(--ink);
+    }
+
+    .scenario-result-side {
+      display: grid;
+      gap: 12px;
+      padding-left: 24px;
+      border-left: 1px solid var(--line);
+    }
+
+    .scenario-mini-list {
+      display: grid;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .scenario-mini-list li {
+      display: flex;
+      gap: 8px;
+      align-items: baseline;
+    }
+
+    .scenario-mini-list li::before {
+      content: '▪';
+      color: var(--muted);
+      flex: none;
+    }
+
+    /* ================= INTERACTIVE ECONOMICS WORKBENCH ================= */
+    .econ-tabs {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 4px;
+      gap: 4px;
+      margin-bottom: 24px;
+      max-width: 100%;
+    }
+
+    .econ-tab {
+      background: transparent;
+      border: 0;
+      border-radius: var(--radius-sm);
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .econ-tab:hover {
+      color: var(--ink);
+    }
+
+    .econ-tab[aria-selected="true"][data-tab="cal"] {
+      background: var(--amber-soft);
+      color: var(--amber-bright);
+      box-shadow: inset 0 0 0 1px var(--amber-border);
+    }
+
+    .econ-tab[aria-selected="true"][data-tab="reg"] {
+      background: var(--red-soft);
+      color: #ff7b82;
+      box-shadow: inset 0 0 0 1px var(--red-border);
+    }
+
+    .econ-panel[hidden] {
+      display: none;
+    }
+
+    .econ-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .panel-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+    }
+
+    .panel-box h3 {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 500;
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .panel-box-sub {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 20px;
+      line-height: 1.55;
+    }
+
+    /* Sliders */
+    .control-group {
+      display: grid;
+      gap: 18px;
+    }
+
+    .slider-row {
+      display: grid;
+      gap: 8px;
+    }
+
+    .slider-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14px;
+    }
+
+    .slider-label {
+      color: var(--ink-secondary);
+    }
+
+    .slider-value {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .slider-hint {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--surface-3);
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--ink);
+      border: 3px solid var(--bg);
+      box-shadow: 0 0 0 1px var(--line-strong);
+      cursor: pointer;
+    }
+
+    input[type="range"].range-amber::-webkit-slider-thumb {
+      background: var(--amber-bright);
+    }
+
+    input[type="range"].range-red::-webkit-slider-thumb {
+      background: var(--red-bright);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--ink);
+      border: 3px solid var(--bg);
+      cursor: pointer;
+    }
+
+    /* Stacked proportion bar */
+    .split-bar-wrap {
+      margin: 20px 0;
+    }
+
+    .split-bar {
+      display: flex;
+      height: 18px;
+      border-radius: 4px;
+      overflow: hidden;
+      background: var(--surface-3);
+      gap: 2px;
+    }
+
+    .split-seg {
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+
+    .seg-equip { background: #525c6e; }
+    .seg-royalty { background: var(--red); }
+    .seg-royalty-cal { background: #6b7280; }
+    .seg-partner-cal { background: var(--amber); }
+    .seg-partner-reg { background: var(--ok); }
+
+    .split-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      flex: none;
+    }
+
+    /* Result stat blocks */
+    .result-cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .result-card {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: grid;
+      gap: 4px;
+    }
+
+    .result-card--highlight-cal {
+      border-color: var(--amber-border);
+      background: linear-gradient(180deg, rgba(226, 164, 59, 0.1) 0%, var(--surface-2) 100%);
+    }
+
+    .result-card--highlight-reg {
+      border-color: rgba(56, 184, 124, 0.45);
+      background: linear-gradient(180deg, rgba(56, 184, 124, 0.11) 0%, var(--surface-2) 100%);
+    }
+
+    .result-card-label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .result-card-num {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 2vw, 28px);
+      font-weight: 500;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .result-card-note {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Deal anatomy visual */
+    .deal-anatomy {
+      margin-top: 20px;
+      padding: 18px 20px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+    }
+
+    .deal-anatomy-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .deal-anatomy-head strong {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .deal-anatomy-head span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* 3-month benchmark table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--surface-2);
+      margin-top: 16px;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      min-width: 540px;
+    }
+
+    .data-table th,
+    .data-table td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    .data-table th.is-num,
+    .data-table td.is-num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .data-table thead th {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 12px;
+    }
+
+    .data-table tfoot th,
+    .data-table tfoot td {
+      border-bottom: 0;
+      background: rgba(255, 255, 255, 0.04);
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .data-table td.is-partner {
+      color: #6ee7b7;
+      font-weight: 600;
+    }
+
+    .threshold-status {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+    }
+
+    .threshold-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .threshold-pill--protected {
+      background: var(--ok-soft);
+      color: #6ee7b7;
+      border: 1px solid rgba(56, 184, 124, 0.4);
+    }
+
+    .threshold-pill--active {
+      background: var(--amber-soft);
+      color: var(--amber-bright);
+      border: 1px solid var(--amber-border);
+    }
+
+    .threshold-pill--risk {
+      background: var(--red-soft);
+      color: #ff8086;
+      border: 1px solid var(--red-border);
+    }
+
+    .disclaimer-bar {
+      margin-top: 16px;
+      padding: 12px 15px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.025);
+      border-left: 3px solid var(--steel);
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* ================= FULL COMPARISON MATRIX ================= */
+    .compare-scroll {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      font-size: 14px;
+    }
+
+    .compare-table th,
+    .compare-table td {
+      padding: 16px 22px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .compare-table thead th {
+      background: var(--surface-2);
+      padding: 20px 22px;
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .compare-table thead th:nth-child(2) {
+      border-top: 3px solid var(--amber);
+    }
+
+    .compare-table thead th:nth-child(3) {
+      border-top: 3px solid var(--red-bright);
+    }
+
+    .compare-table th:first-child {
+      width: 24%;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .compare-table td {
+      width: 38%;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+
+    .compare-table td strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .compare-table tbody tr:last-child th,
+    .compare-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .compare-table tbody tr:hover {
+      background: rgba(255, 255, 255, 0.018);
+    }
+
+    /* ================= KITS & PACKAGES ================= */
+    .kits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .kit-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .kit-card--cal {
+      border-top: 3px solid var(--amber);
+    }
+
+    .kit-card--reg {
+      border-top: 3px solid var(--red-bright);
+    }
+
+    .kit-price {
+      font-family: var(--font-display);
+      font-size: 34px;
+      font-weight: 500;
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kit-card h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-top: 6px;
+    }
+
+    .kit-list {
+      display: grid;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+      flex: 1;
+    }
+
+    .kit-list li {
+      display: grid;
+      grid-template-columns: 20px minmax(0, 1fr);
+      gap: 10px;
+      align-items: start;
+    }
+
+    .kit-icon {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      flex: none;
+    }
+
+    .kit-note {
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .shared-boxes {
+      display: grid;
+      grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+      gap: 20px;
+    }
+
+    .shared-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      display: grid;
+      gap: 12px;
+      align-content: start;
+    }
+
+    .shared-card h3 {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    /* ================= TIMELINE & THRESHOLD SCALE ================= */
+    .rules-stack {
+      display: grid;
+      gap: 24px;
+    }
+
+    .timeline-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+    }
+
+    .timeline-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .timeline-head h3 {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 500;
+    }
+
+    .timeline-head span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .timeline-tracks {
+      display: grid;
+      gap: 20px;
+    }
+
+    .track {
+      display: grid;
+      grid-template-columns: 210px minmax(0, 1fr);
+      gap: 18px;
+      align-items: center;
+    }
+
+    .track-name {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .track-name small {
+      display: block;
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .track-rail {
+      position: relative;
+      height: 58px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .track-bar {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      display: flex;
+      align-items: center;
+      padding: 0 14px;
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .track-bar--cal-total {
+      width: 50%;
+      background: rgba(226, 164, 59, 0.14);
+      border-right: 2px solid var(--amber);
+      justify-content: flex-end;
+      color: var(--amber-bright);
+    }
+
+    .track-bar--cal-launch {
+      width: 25%;
+      background: rgba(226, 164, 59, 0.28);
+      border-right: 2px solid var(--amber-bright);
+      color: #fff3d6;
+    }
+
+    .track-bar--reg-total {
+      width: 100%;
+      background: rgba(217, 28, 36, 0.14);
+      border-right: 2px solid var(--red-bright);
+      justify-content: flex-end;
+      color: #ff8c91;
+    }
+
+    .track-bar--reg-launch {
+      width: 50%;
+      background: rgba(217, 28, 36, 0.28);
+      border-right: 2px solid var(--red-bright);
+      color: #ffe3e5;
+    }
+
+    .track-axis {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      margin-left: 228px;
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .track-axis span:last-child {
+      text-align: right;
+    }
+
+    /* City protection & turnover zones */
+    .zones-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .zone-card {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      display: grid;
+      gap: 8px;
+      align-content: start;
+    }
+
+    .zone-card--grace { border-top: 3px solid var(--steel); }
+    .zone-card--min { border-top: 3px solid var(--red-bright); }
+    .zone-card--protect { border-top: 3px solid var(--ok); }
+
+    .zone-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .zone-metric {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 500;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .zone-card p {
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+
+    .zone-card--protect .zone-metric { color: #6ee7b7; }
+    .zone-card--min .zone-metric { color: #ff7b82; }
+
+    /* Honest caveats grid */
+    .honest-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .honest-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .honest-item h4 {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .honest-item p {
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+
+    /* ================= BRIEF BUILDER / REQUEST ================= */
+    .request-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 32px 48px;
+      align-items: start;
+    }
+
+    .request-info {
+      display: grid;
+      gap: 16px;
+    }
+
+    .request-info h2 {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 3.4vw, 48px);
+      font-weight: 500;
+      line-height: 1.06;
+    }
+
+    .request-info p {
+      color: var(--ink-secondary);
+      font-size: 15px;
+      line-height: 1.65;
+      max-width: 48ch;
+    }
+
+    .demo-notice {
+      padding: 16px 18px;
+      background: rgba(217, 28, 36, 0.08);
+      border: 1px solid var(--red-border);
+      border-radius: var(--radius-md);
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+
+    .demo-notice strong {
+      display: block;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .brief-form {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .field {
+      display: grid;
+      gap: 7px;
+    }
+
+    .field label {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      font-weight: 500;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 13px;
+      background: var(--surface-2);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--ink);
+      outline: none;
+    }
+
+    .brief-preview {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .brief-preview-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .brief-preview pre {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+      white-space: pre-wrap;
+    }
+
+    .brief-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .copy-feedback {
+      font-size: 13px;
+      color: #6ee7b7;
+      min-height: 20px;
+    }
+
+    /* ================= FOOTER ================= */
+    .site-footer {
+      padding: 36px 0 44px;
+      background: var(--bg-alt);
+      border-top: 1px solid var(--line);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1fr 1fr;
+      gap: 24px 40px;
+      margin-bottom: 24px;
+    }
+
+    .footer-col-title {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .footer-links {
+      display: grid;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+    }
+
+    .footer-meta {
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px 24px;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 1024px) {
+      .hero-head,
+      .section-header,
+      .econ-grid,
+      .request-grid,
+      .shared-boxes {
+        grid-template-columns: 1fr;
+      }
+
+      .offer-board,
+      .kits-grid,
+      .zones-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .scenario-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .scenario-result {
+        grid-template-columns: 1fr;
+      }
+
+      .scenario-result-side {
+        padding-left: 0;
+        padding-top: 18px;
+        border-left: 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .track {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .track-axis {
+        margin-left: 0;
+      }
+    }
+
+    @media (max-width: 780px) {
+      :root {
+        --header-h: 64px;
+      }
+
+      .header-nav {
+        display: none;
+        position: absolute;
+        top: var(--header-h);
+        left: 0;
+        right: 0;
+        background: #14161a;
+        border-bottom: 1px solid var(--line-strong);
+        padding: 18px var(--gutter);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .header-nav.is-open {
+        display: flex;
+      }
+
+      .header-actions .btn-red {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .format-panel-top,
+      .format-kpi,
+      .format-specs,
+      .format-panel-foot,
+      .panel-box,
+      .timeline-box,
+      .brief-form {
+        padding-inline: 18px;
+      }
+
+      .format-kpis {
+        grid-template-columns: 1fr;
+      }
+
+      .format-kpi + .format-kpi {
+        border-left: 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .spec-row {
+        grid-template-columns: 1fr;
+        gap: 3px;
+      }
+
+      .result-cards,
+      .honest-grid,
+      .field-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .econ-tabs {
+        display: grid;
+        grid-template-columns: 1fr;
+        width: 100%;
+      }
+
+      .track-bar {
+        font-size: 11px;
+        padding: 0 6px;
+        white-space: normal;
+        line-height: 1.15;
+      }
+
+      .track-bar--cal-launch {
+        width: 34%;
+      }
+
+      .track-bar--cal-total {
+        width: 68%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="FT.NET — Партнёрство по тахографии">
+        FT<span class="brand-dot" aria-hidden="true"></span>NET
+      </a>
+
+      <nav class="header-nav" id="primary-nav" aria-label="Разделы страницы">
+        <a href="#formats">Два формата</a>
+        <a href="#matcher">Подбор</a>
+        <a href="#economics">Экономика</a>
+        <a href="#compare">Сравнение</a>
+        <a href="#kits">Комплекты</a>
+        <a href="#rules">Пороги и сроки</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-red btn-sm" href="#request">Собрать запрос</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" id="menu-toggle">
+          Меню
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= HERO: TWO FORMATS SIDE-BY-SIDE ================= -->
+    <section class="hero" id="top" aria-labelledby="page-title">
+      <div class="wrap">
+        <div class="hero-head">
+          <div>
+            <h1 id="page-title">Партнёрство по тахографии: два формата работы с FTNET</h1>
+          </div>
+          <div>
+            <p class="hero-lead">
+              Добавьте калибровку к действующему сервису за 1 500 ₽ или откройте полноценное направление тахографии с установкой, заменой СКЗИ, картами водителей и защитой города. Все ключевые цифры и условия — ниже, без скрытых ограничений.
+            </p>
+            <div class="hero-lead-actions">
+              <a class="btn btn-sm" href="#economics">Посчитать экономику</a>
+              <a class="btn btn-ghost btn-sm" href="#compare">Полная таблица условий</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="offer-board" id="formats" aria-label="Сравнение двух форматов партнёрства">
+          <!-- FORMAT 1: CALIBRATION POINT -->
+          <article class="format-panel format-panel--calibration" id="card-cal">
+            <div class="format-panel-top">
+              <div class="format-badge-row">
+                <span class="format-pill format-pill--amber">
+                  <span class="format-pill-dot" aria-hidden="true"></span>
+                  Дополнительная услуга
+                </span>
+                <span class="format-scope">Для СТО, шиномонтажа, стоянок</span>
+              </div>
+              <h2>Калибровочная точка</h2>
+              <p class="format-desc">
+                Для действующего бизнеса, куда уже приезжают сторонние грузовые автомобили. Вы добавляете одну услугу — калибровку тахографов — без минимальных планов по обороту.
+              </p>
+            </div>
+
+            <div class="format-kpis">
+              <div class="format-kpi">
+                <span class="kpi-label">Стоимость входа</span>
+                <span class="kpi-val kpi-val--accent num">1 500 ₽</span>
+                <span class="kpi-sub">Карта мастерской, картридер, обучение</span>
+              </div>
+              <div class="format-kpi">
+                <span class="kpi-label">Роялти FTNET</span>
+                <span class="kpi-val num">700 ₽</span>
+                <span class="kpi-sub">Фикс за каждую выполненную калибровку</span>
+              </div>
+            </div>
+
+            <div class="format-specs">
+              <div class="spec-row">
+                <span class="spec-key">Услуги</span>
+                <span class="spec-val">Только калибровка тахографов</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key">Цена и оплата</span>
+                <span class="spec-val">
+                  Цену назначаете и оплату принимаете сами
+                  <small>Рекомендуемая цена FTNET — 3 500–5 000 ₽ (остаток после роялти 2 800–4 300 ₽ до расходов и налогов)</small>
+                </span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key">Минимальный оборот</span>
+                <span class="spec-val">Нет требований к обороту</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key">Запуск (ориентир)</span>
+                <span class="spec-val">~2 недели старт · ~1 месяц до стабильной выручки</span>
+              </div>
+            </div>
+
+            <div class="format-panel-foot">
+              <span class="format-foot-note">Можно перейти в региональное партнёрство позже</span>
+              <a class="btn btn-amber btn-sm" href="#economics" data-jump-tab="cal">Расчёт калибровки</a>
+            </div>
+          </article>
+
+          <!-- FORMAT 2: REGIONAL PARTNERSHIP -->
+          <article class="format-panel format-panel--regional" id="card-reg">
+            <div class="format-panel-top">
+              <div class="format-badge-row">
+                <span class="format-pill format-pill--red">
+                  <span class="format-pill-dot" aria-hidden="true"></span>
+                  Полный цикл услуг
+                </span>
+                <span class="format-scope">Новое дело или новое направление</span>
+              </div>
+              <h2>Региональное партнёрство</h2>
+              <p class="format-desc">
+                Полноценный бизнес по тахографии с поддержкой FTNET: калибровка, установка, замена СКЗИ и карты водителей. Сделки идут через юрлицо FTNET, доступна защита города.
+              </p>
+            </div>
+
+            <div class="format-kpis">
+              <div class="format-kpi">
+                <span class="kpi-label">Пакет подключения</span>
+                <span class="kpi-val kpi-val--accent num">40–50 тыс. ₽</span>
+                <span class="kpi-sub">Стандартный; расширенный с оборудованием — 100 тыс. ₽</span>
+              </div>
+              <div class="format-kpi">
+                <span class="kpi-label">Роялти FTNET</span>
+                <span class="kpi-val num">12%</span>
+                <span class="kpi-sub">Со всей оплаты клиента, включая оборудование и калибровку</span>
+              </div>
+            </div>
+
+            <div class="format-specs">
+              <div class="spec-row">
+                <span class="spec-key">Услуги (все 4)</span>
+                <span class="spec-val">Калибровка, установка, замена СКЗИ, приём заявлений и выдача карт водителей</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key">Оплата и вывод</span>
+                <span class="spec-val">
+                  Все сделки через FTNET, договор от юрлица FTNET
+                  <small>Вычитается оборудование и 12% роялти; остаток сразу на внутреннем балансе к выводу</small>
+                </span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key">Оборот и защита</span>
+                <span class="spec-val">
+                  Первые 6 мес — без минимума; с 7-го — от 200 тыс. ₽/мес
+                  <small>Защита города от новых рег. партнёров — при обороте от 1 млн ₽/мес</small>
+                </span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key">Запуск (ориентир)</span>
+                <span class="spec-val">~1 месяц старт · ~2 месяца до стабильной выручки</span>
+              </div>
+            </div>
+
+            <div class="format-panel-foot">
+              <span class="format-foot-note">Дополнительных удержаний FTNET нет</span>
+              <a class="btn btn-red btn-sm" href="#economics" data-jump-tab="reg">Расчёт за 3 месяца</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SCENARIO MATCHER ================= -->
+    <section class="section section--alt" id="matcher" aria-labelledby="matcher-title">
+      <div class="wrap">
+        <div class="section-header">
+          <h2 id="matcher-title">Примерьте формат на вашу ситуацию</h2>
+          <p>Выберите, с какой точкой старта вы заходите. Система покажет подходящий формат, ключевые отличия и честную оговорку, на которую стоит обратить внимание до подписания договора.</p>
+        </div>
+
+        <div class="scenario-grid" role="group" aria-label="Сценарии старта">
+          <button type="button" class="scenario-btn" data-scenario="sto" data-rec="cal" aria-pressed="true">
+            <span class="scenario-title">Есть СТО, шиномонтаж, стоянка или придорожный комплекс</span>
+            <span class="scenario-sub">К нам уже заезжают сторонние грузовики — хотим допродавать калибровку без крупных вложений и планов по обороту.</span>
+          </button>
+
+          <button type="button" class="scenario-btn" data-scenario="expand" data-rec="reg" aria-pressed="false">
+            <span class="scenario-title">Действующий бизнес — хотим закрывать все запросы по тахографии</span>
+            <span class="scenario-sub">Нужны установка тахографов, замена блоков СКЗИ и оформление карт водителей, чтобы не отдавать клиентов конкурентам.</span>
+          </button>
+
+          <button type="button" class="scenario-btn" data-scenario="newbiz" data-rec="reg" aria-pressed="false">
+            <span class="scenario-title">Запускаю новое дело с нуля</span>
+            <span class="scenario-sub">Готов освоить услуги тахографии с обучением и техподдержкой FTNET, выстроить оборот и закрепить защиту города.</span>
+          </button>
+        </div>
+
+        <div class="scenario-result scenario-result--amber" id="scenario-output" aria-live="polite">
+          <div>
+            <span class="format-pill format-pill--amber" id="sc-badge">
+              <span class="format-pill-dot" aria-hidden="true"></span>
+              <span id="sc-badge-text">Рекомендуемый формат</span>
+            </span>
+            <h3 id="sc-title">Калибровочная точка</h3>
+            <p id="sc-desc">
+              Самый быстрый способ протестировать спрос на вашей площадке: вход 1 500 ₽, без минимального оборота и с самостоятельным приёмом оплаты. Вы платите FTNET 700 ₽ только за реально выполненные калибровки по ежемесячной выгрузке карты мастерской.
+            </p>
+            <div class="scenario-caveat" id="sc-caveat">
+              <strong>Честная оговорка FTNET:</strong> перед подключением обсудим вашу площадку и обращения клиентов. Близость трассы и собственный автопарк сами по себе не гарантируют спрос на калибровку.
+            </div>
+          </div>
+          <div class="scenario-result-side">
+            <ul class="scenario-mini-list" id="sc-points">
+              <li>Вход: 1 500 ₽ (карта мастерской + картридер)</li>
+              <li>От вас: ноутбук и принтер</li>
+              <li>Если позже захотите ставить тахографы и менять СКЗИ — можно перейти в региональное партнёрство</li>
+            </ul>
+            <div>
+              <a class="btn btn-amber btn-sm" id="sc-cta" href="#economics" data-jump-tab="cal">Открыть расчёт формата</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= INTERACTIVE ECONOMICS ================= -->
+    <section class="section" id="economics" aria-labelledby="econ-title">
+      <div class="wrap">
+        <div class="section-header">
+          <h2 id="econ-title">Экономика в цифрах: как делятся деньги</h2>
+          <p>Разбираем механику расчётов на реальных цифрах и примерах FTNET. Ползунки ниже помогают прикинуть ваш объём — все расчёты условные и показывают остаток до собственных расходов и налогов, а не гарантированную прибыль.</p>
+        </div>
+
+        <div class="econ-tabs" role="tablist" aria-label="Выбор модели расчёта">
+          <button type="button" class="econ-tab" role="tab" id="tab-reg" aria-selected="true" aria-controls="panel-reg" data-tab="reg">
+            <span class="format-pill-dot" style="background: var(--red-bright)" aria-hidden="true"></span>
+            Региональное партнёрство (12% роялти)
+          </button>
+          <button type="button" class="econ-tab" role="tab" id="tab-cal" aria-selected="false" aria-controls="panel-cal" data-tab="cal">
+            <span class="format-pill-dot" style="background: var(--amber)" aria-hidden="true"></span>
+            Калибровочная точка (700 ₽ фикс)
+          </button>
+        </div>
+
+        <!-- TAB 1: REGIONAL PARTNERSHIP ECONOMICS -->
+        <div class="econ-panel" id="panel-reg" role="tabpanel" aria-labelledby="tab-reg">
+          <div class="econ-grid">
+            <!-- Left column: formula + single deal anatomy + sliders -->
+            <div class="panel-box">
+              <h3>Как начисляется вознаграждение</h3>
+              <p class="panel-box-sub">
+                Все сделки проводятся через FTNET, договор с клиентом — от юрлица FTNET. Из оплаты вычитаются оборудование и роялти 12% со всей суммы (включая оборудование и калибровку). Остаток сразу поступает на внутренний баланс и доступен для вывода.
+              </p>
+
+              <!-- Single deal anatomy from FTNET spec -->
+              <div class="deal-anatomy">
+                <div class="deal-anatomy-head">
+                  <strong>Пример одной сделки на 100 000 ₽</strong>
+                  <span>Доп. удержаний FTNET нет</span>
+                </div>
+                <div class="split-bar" aria-label="Структура сделки 100 000 рублей: 60% оборудование, 12% роялти, 28% партнёру">
+                  <div class="split-seg seg-equip" style="width: 60%" title="Оборудование: 60 000 ₽"></div>
+                  <div class="split-seg seg-royalty" style="width: 12%" title="Роялти FTNET 12%: 12 000 ₽"></div>
+                  <div class="split-seg seg-partner-reg" style="width: 28%" title="Вознаграждение партнёра: 28 000 ₽"></div>
+                </div>
+                <div class="split-legend">
+                  <span class="legend-item"><span class="legend-swatch seg-equip"></span>Оборудование: <strong class="num">60 000 ₽</strong></span>
+                  <span class="legend-item"><span class="legend-swatch seg-royalty"></span>Роялти 12%: <strong class="num">12 000 ₽</strong></span>
+                  <span class="legend-item"><span class="legend-swatch seg-partner-reg"></span>Партнёру: <strong class="num">28 000 ₽</strong></span>
+                </div>
+              </div>
+
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin: 24px 0 14px; flex-wrap:wrap;">
+                <strong style="font-size:15px;">Прикинуть свой объём за 3 месяца</strong>
+                <button type="button" class="btn btn-ghost btn-sm" id="reg-reset">Сбросить к примеру FTNET</button>
+              </div>
+
+              <div class="control-group">
+                <div class="slider-row">
+                  <div class="slider-head">
+                    <label class="slider-label" for="sl-inst">Установки тахографов (по 55 000 ₽)</label>
+                    <span class="slider-value" id="val-inst">32 шт</span>
+                  </div>
+                  <input class="range-red" type="range" id="sl-inst" min="0" max="80" step="1" value="32">
+                  <div class="slider-hint"><span>0</span><span>Пример FTNET: 32 шт за 3 мес</span><span>80</span></div>
+                </div>
+
+                <div class="slider-row">
+                  <div class="slider-head">
+                    <label class="slider-label" for="sl-skzi">Замены блоков СКЗИ (по 32 000 ₽)</label>
+                    <span class="slider-value" id="val-skzi">55 шт</span>
+                  </div>
+                  <input class="range-red" type="range" id="sl-skzi" min="0" max="120" step="1" value="55">
+                  <div class="slider-hint"><span>0</span><span>Пример FTNET: 55 шт за 3 мес</span><span>120</span></div>
+                </div>
+
+                <div class="slider-row">
+                  <div class="slider-head">
+                    <label class="slider-label" for="sl-rcal">Калибровки (по 3 500 ₽ · роялти 12%)</label>
+                    <span class="slider-value" id="val-rcal">30 шт</span>
+                  </div>
+                  <input class="range-red" type="range" id="sl-rcal" min="0" max="120" step="1" value="30">
+                  <div class="slider-hint"><span>0</span><span>Фикс 700 ₽ здесь не действует</span><span>120</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right column: 3-month table + visual bar + threshold indicator -->
+            <div class="panel-box">
+              <div style="display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+                <h3>Расчёт за 3 месяца</h3>
+                <span style="font-size:12.5px; color:var(--muted);" id="reg-mode-label">Базовый пример FTNET</span>
+              </div>
+
+              <div class="result-cards">
+                <div class="result-card">
+                  <span class="result-card-label">Общая выручка (3 мес)</span>
+                  <span class="result-card-num num" id="reg-rev">3 625 000 ₽</span>
+                  <span class="result-card-note num" id="reg-rev-mo">~1 208 333 ₽ / мес</span>
+                </div>
+                <div class="result-card">
+                  <span class="result-card-label">Оборудование + роялти</span>
+                  <span class="result-card-num num" id="reg-deduct">2 910 000 ₽</span>
+                  <span class="result-card-note num" id="reg-roy-sub">Роялти 12%: 435 000 ₽</span>
+                </div>
+                <div class="result-card result-card--highlight-reg">
+                  <span class="result-card-label">Остаток партнёра (3 мес)</span>
+                  <span class="result-card-num num" id="reg-net" style="color:#6ee7b7">715 000 ₽</span>
+                  <span class="result-card-note">До расходов и налогов</span>
+                </div>
+              </div>
+
+              <div class="split-bar-wrap">
+                <div class="split-bar" id="reg-bar">
+                  <div class="split-seg seg-equip" id="bar-reg-eq" style="width: 68.3%"></div>
+                  <div class="split-seg seg-royalty" id="bar-reg-roy" style="width: 12%"></div>
+                  <div class="split-seg seg-partner-reg" id="bar-reg-net" style="width: 19.7%"></div>
+                </div>
+                <div class="split-legend">
+                  <span class="legend-item"><span class="legend-swatch seg-equip"></span>Оборудование <span class="num" id="pct-reg-eq">68,3%</span></span>
+                  <span class="legend-item"><span class="legend-swatch seg-royalty"></span>Роялти FTNET <span class="num">12%</span></span>
+                  <span class="legend-item"><span class="legend-swatch seg-partner-reg"></span>Остаток партнёра <span class="num" id="pct-reg-net">19,7%</span></span>
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Услуга</th>
+                      <th class="is-num">Выручка</th>
+                      <th class="is-num">Оборудование</th>
+                      <th class="is-num">Роялти 12%</th>
+                      <th class="is-num">Остаток</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong id="t-inst-n">32</strong> установки × 55 000 ₽</td>
+                      <td class="is-num" id="t-inst-rev">1 760 000 ₽</td>
+                      <td class="is-num" id="t-inst-eq">1 232 000 ₽</td>
+                      <td class="is-num" id="t-inst-roy">211 200 ₽</td>
+                      <td class="is-num is-partner" id="t-inst-net">316 800 ₽</td>
+                    </tr>
+                    <tr>
+                      <td><strong id="t-skzi-n">55</strong> замен СКЗИ × 32 000 ₽</td>
+                      <td class="is-num" id="t-skzi-rev">1 760 000 ₽</td>
+                      <td class="is-num" id="t-skzi-eq">1 243 000 ₽</td>
+                      <td class="is-num" id="t-skzi-roy">211 200 ₽</td>
+                      <td class="is-num is-partner" id="t-skzi-net">305 800 ₽</td>
+                    </tr>
+                    <tr>
+                      <td><strong id="t-rcal-n">30</strong> калибровок × 3 500 ₽</td>
+                      <td class="is-num" id="t-rcal-rev">105 000 ₽</td>
+                      <td class="is-num">0 ₽</td>
+                      <td class="is-num" id="t-rcal-roy">12 600 ₽</td>
+                      <td class="is-num is-partner" id="t-rcal-net">92 400 ₽</td>
+                    </tr>
+                  </tbody>
+                  <tfoot>
+                    <tr>
+                      <th>Итого за 3 месяца</th>
+                      <td class="is-num" id="t-tot-rev">3 625 000 ₽</td>
+                      <td class="is-num" id="t-tot-eq">2 475 000 ₽</td>
+                      <td class="is-num" id="t-tot-roy">435 000 ₽</td>
+                      <td class="is-num is-partner" id="t-tot-net">715 000 ₽</td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+
+              <div class="threshold-status" id="reg-threshold">
+                <div>
+                  Среднемесячный оборот: <strong class="num" id="reg-avg-mo">1 208 333 ₽ / мес</strong>
+                </div>
+                <span class="threshold-pill threshold-pill--protected" id="reg-threshold-pill">
+                  Порог защиты города пройден (&ge; 1 млн ₽/мес)
+                </span>
+              </div>
+
+              <div class="disclaimer-bar">
+                Это условный пример расчёта, а не прогноз заказов или обещание чистой прибыли. Собственные расходы (аренда, ФОТ, реклама) и налоги партнёра не учтены. Фиксированный платёж 700 ₽ за калибровку применяется только к калибровочной точке.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: CALIBRATION POINT ECONOMICS -->
+        <div class="econ-panel" id="panel-cal" role="tabpanel" aria-labelledby="tab-cal" hidden>
+          <div class="econ-grid">
+            <div class="panel-box">
+              <h3>Простая формула калибровочной точки</h3>
+              <p class="panel-box-sub">
+                Вы сами устанавливаете цену для клиента и сами принимаете оплату. Каждая калибровка учитывается в FTNET. По ежемесячной выгрузке карты мастерской вы перечисляете FTNET ровно 700 ₽ за каждую выполненную калибровку.
+              </p>
+
+              <div class="control-group">
+                <div class="slider-row">
+                  <div class="slider-head">
+                    <label class="slider-label" for="sl-cal-price">Ваша цена за калибровку</label>
+                    <span class="slider-value" id="val-cal-price">4 000 ₽</span>
+                  </div>
+                  <input class="range-amber" type="range" id="sl-cal-price" min="2500" max="6000" step="100" value="4000">
+                  <div class="slider-hint"><span>2 500 ₽</span><span>Рекомендуемая FTNET: 3 500–5 000 ₽</span><span>6 000 ₽</span></div>
+                </div>
+
+                <div class="slider-row">
+                  <div class="slider-head">
+                    <label class="slider-label" for="sl-cal-qty">Калибровок в месяц</label>
+                    <span class="slider-value" id="val-cal-qty">20 шт</span>
+                  </div>
+                  <input class="range-amber" type="range" id="sl-cal-qty" min="1" max="100" step="1" value="20">
+                  <div class="slider-hint"><span>1 (нет минимума)</span><span>20 шт</span><span>100 шт</span></div>
+                </div>
+              </div>
+
+              <div class="deal-anatomy" style="margin-top:22px;">
+                <div class="deal-anatomy-head">
+                  <strong>С одной калибровки за <span class="num" id="cal-unit-price">4 000 ₽</span></strong>
+                  <span id="cal-price-tag">В рекомендуемом диапазоне FTNET</span>
+                </div>
+                <div class="split-bar">
+                  <div class="split-seg seg-royalty-cal" id="bar-cal-roy" style="width: 17.5%"></div>
+                  <div class="split-seg seg-partner-cal" id="bar-cal-net" style="width: 82.5%"></div>
+                </div>
+                <div class="split-legend">
+                  <span class="legend-item"><span class="legend-swatch seg-royalty-cal"></span>Роялти FTNET: <strong class="num">700 ₽</strong> (<span class="num" id="pct-cal-roy">17,5%</span>)</span>
+                  <span class="legend-item"><span class="legend-swatch seg-partner-cal"></span>Остаётся у вас: <strong class="num" id="cal-unit-net">3 300 ₽</strong> (<span class="num" id="pct-cal-net">82,5%</span>)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel-box">
+              <h3>Месячный расчёт (до расходов и налогов)</h3>
+              <p class="panel-box-sub">
+                При рекомендованной цене 3 500–5 000 ₽ у вас остаётся 2 800–4 300 ₽ с каждой калибровки после вычета роялти. Минимального плана по обороту нет: сколько выполнили — за столько и отчитались.
+              </p>
+
+              <div class="result-cards">
+                <div class="result-card">
+                  <span class="result-card-label">Оплата от клиентов</span>
+                  <span class="result-card-num num" id="cal-rev">80 000 ₽</span>
+                  <span class="result-card-note">Принимаете напрямую</span>
+                </div>
+                <div class="result-card">
+                  <span class="result-card-label">Перечисление FTNET</span>
+                  <span class="result-card-num num" id="cal-roy">14 000 ₽</span>
+                  <span class="result-card-note">По выгрузке карты мастерской</span>
+                </div>
+                <div class="result-card result-card--highlight-cal">
+                  <span class="result-card-label">Остаток у вас в месяц</span>
+                  <span class="result-card-num num" id="cal-net" style="color:var(--amber-bright)">66 000 ₽</span>
+                  <span class="result-card-note">После роялти, не чистая прибыль</span>
+                </div>
+              </div>
+
+              <div class="threshold-status" style="margin-top:20px;">
+                <div>
+                  Цену назначаете и оплату принимаете сами; <strong>700 ₽</strong> за каждую калибровку перечисляются FTNET по ежемесячной выгрузке карты мастерской.
+                </div>
+                <span class="threshold-pill threshold-pill--active">Без минимального оборота</span>
+              </div>
+
+              <div class="disclaimer-bar">
+                Сумма после роялти — не чистая прибыль: ваши собственные расходы (время мастера, помещение, налоги, платное продвижение при желании) в расчёте не учтены. Объём обращений и размер выручки не гарантируются.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FULL COMPARISON MATRIX ================= -->
+    <section class="section section--alt" id="compare" aria-labelledby="compare-title">
+      <div class="wrap">
+        <div class="section-header">
+          <h2 id="compare-title">Полное сравнение условий</h2>
+          <p>Все параметры обоих форматов сведены в одну таблицу — можно быстро проверить отличия по услугам, входу, финансовой схеме, срокам и обязательствам.</p>
+        </div>
+
+        <div class="compare-scroll" role="region" aria-label="Таблица сравнения форматов партнёрства" tabindex="0">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th scope="col">Параметр</th>
+                <th scope="col">Калибровочная точка</th>
+                <th scope="col">Региональное партнёрство</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Услуги</th>
+                <td><strong>Только калибровка</strong> тахографов</td>
+                <td><strong>Полный набор:</strong> калибровка, установка тахографов, замена блоков СКЗИ, приём заявлений и выдача готовых карт водителей (изготовление организует FTNET)</td>
+              </tr>
+              <tr>
+                <th scope="row">Для кого</th>
+                <td>Действующие грузовые СТО, шиномонтажи, стоянки и придорожные комплексы с потоком сторонних грузовиков</td>
+                <td>Новое дело с нуля или расширение услуг действующего бизнеса</td>
+              </tr>
+              <tr>
+                <th scope="row">Стоимость входа</th>
+                <td><strong class="num">1 500 ₽</strong></td>
+                <td>Стандартный пакет — <strong class="num">40–50 тыс. ₽</strong>; расширенный с тахографами и СКЗИ — <strong class="num">100 тыс. ₽</strong></td>
+              </tr>
+              <tr>
+                <th scope="row">Роялти</th>
+                <td><strong class="num">700 ₽</strong> за каждую выполненную калибровку (по ежемесячной выгрузке карты мастерской)</td>
+                <td><strong class="num">12%</strong> со всей оплаты клиента, включая оборудование и калибровку (фикс 700 ₽ не применяется)</td>
+              </tr>
+              <tr>
+                <th scope="row">Оплата клиента</th>
+                <td>Цену назначаете и оплату <strong>принимаете сами</strong> (рек. цена 3 500–5 000 ₽)</td>
+                <td>Все сделки проходят <strong>через FTNET</strong>, договор с клиентом от юрлица FTNET. Остаток после оборудования и 12% сразу на вашем балансе к выводу</td>
+              </tr>
+              <tr>
+                <th scope="row">Комплект от FTNET</th>
+                <td>Карта мастерской, картридер</td>
+                <td>Карта мастерской, картридер, <strong>пост активации, пломбираторы и пломбы</strong> (+ тахографы и СКЗИ в расширенном пакете)</td>
+              </tr>
+              <tr>
+                <th scope="row">Ваши ресурсы</th>
+                <td>Ноутбук и принтер</td>
+                <td>Ноутбук и принтер</td>
+              </tr>
+              <tr>
+                <th scope="row">Обучение и реклама</th>
+                <td>Обучение, сопровождение и базовый рекламный пакет включены; платное продвижение отдельно</td>
+                <td>Обучение, техподдержка (включая консультации при первых установках) и рекламный пакет включены; платное продвижение отдельно</td>
+              </tr>
+              <tr>
+                <th scope="row">Сроки (ориентир)</th>
+                <td>Техзапуск ~<strong>2 недели</strong>, стабильная выручка ~<strong>1 месяц</strong> от договора и оплаты (сроки не суммируются)</td>
+                <td>Техзапуск ~<strong>1 месяц</strong>, стабильная выручка ~<strong>2 месяца</strong> от договора и оплаты (сроки не суммируются)</td>
+              </tr>
+              <tr>
+                <th scope="row">Минимальный оборот</th>
+                <td><strong>Нет</strong></td>
+                <td>Первые 6 мес — нет. С <strong>7-го месяца</strong>: ниже <strong class="num">200 000 ₽</strong> два месяца подряд — основание для прекращения сотрудничества</td>
+              </tr>
+              <tr>
+                <th scope="row">Защита города</th>
+                <td>Не применяется (калибровочные точки подключаются без этого ограничения)</td>
+                <td>От <strong class="num">1 млн ₽/мес</strong>: FTNET не подключает новых региональных партнёров в вашем городе (при ежемесячном поддержании порога)</td>
+              </tr>
+              <tr>
+                <th scope="row">Масштабирование</th>
+                <td>Переход в региональное партнёрство: оплата пакета, переоформление договоров, получение оборудования</td>
+                <td>Полноценный формат с первого дня</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= KITS & SUPPORT ================= -->
+    <section class="section" id="kits" aria-labelledby="kits-title">
+      <div class="wrap">
+        <div class="section-header">
+          <h2 id="kits-title">Что входит в пакеты и что нужно от вас</h2>
+          <p>Три варианта комплектации: от минимального старта для калибровки до расширенного комплекта с тахографами и блоками СКЗИ в наличии.</p>
+        </div>
+
+        <div class="kits-grid">
+          <!-- KIT 1 -->
+          <article class="kit-card kit-card--cal">
+            <div>
+              <span class="format-pill format-pill--amber"><span class="format-pill-dot" aria-hidden="true"></span>Калибровочная точка</span>
+              <h3>Стартовый комплект</h3>
+              <div class="kit-price num" style="color:var(--amber-bright); margin-top:8px;">1 500 ₽</div>
+            </div>
+            <ul class="kit-list">
+              <li>
+                <svg class="kit-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2" y="4" width="16" height="12" rx="2" stroke="#e2a43b" stroke-width="1.6"/><rect x="5" y="7.5" width="4" height="3" rx="0.5" fill="#e2a43b"/><line x1="11.5" y1="8.5" x2="15.5" y2="8.5" stroke="#949ba8" stroke-width="1.5"/><line x1="11.5" y1="11.5" x2="14.5" y2="11.5" stroke="#949ba8" stroke-width="1.5"/></svg>
+                <span>Карта мастерской</span>
+              </li>
+              <li>
+                <svg class="kit-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="4" y="3" width="12" height="14" rx="2" stroke="#e2a43b" stroke-width="1.6"/><line x1="7" y1="7" x2="13" y2="7" stroke="#e2a43b" stroke-width="1.6"/><circle cx="10" cy="12.5" r="1.5" fill="#949ba8"/></svg>
+                <span>Картридер для считывания и выгрузки</span>
+              </li>
+              <li>
+                <svg class="kit-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4L16 6" stroke="#38b87c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Обучение, сопровождение и базовый рекламный пакет</span>
+              </li>
+            </ul>
+            <div class="kit-note">
+              Достаточно для оказания услуги калибровки тахографов.
+            </div>
+          </article>
+
+          <!-- KIT 2 -->
+          <article class="kit-card kit-card--reg">
+            <div>
+              <span class="format-pill format-pill--red"><span class="format-pill-dot" aria-hidden="true"></span>Региональное партнёрство</span>
+              <h3>Стандартный пакет</h3>
+              <div class="kit-price num" style="color:#ff7b82; margin-top:8px;">40–50 тыс. ₽</div>
+            </div>
+            <ul class="kit-list">
+              <li>
+                <svg class="kit-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2" y="4" width="16" height="12" rx="2" stroke="#ff3b45" stroke-width="1.6"/><rect x="5" y="7.5" width="4" height="3" rx="0.5" fill="#ff3b45"/></svg>
+                <span>Карта мастерской и картридер</span>
+              </li>
+              <li>
+                <svg class="kit-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="4" width="14" height="10" rx="1.5" stroke="#ff3b45" stroke-width="1.6"/><path d="M7 17h6M10 14v3" stroke="#ff3b45" stroke-width="1.6" stroke-linecap="round"/></svg>
+                <span>Пост активации блоков СКЗИ</span>
+              </li>
+              <li>
+                <svg class="kit-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="6.5" stroke="#ff3b45" stroke-width="1.6"/><circle cx="10" cy="10" r="2.2" fill="#ff3b45"/></svg>
+                <span>Пломбираторы и комплект пломб</span>
+              </li>
+              <li>
+                <svg class="kit-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4L16 6" stroke="#38b87c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Обучение, техподдержка при первых установках и рекламный пакет</span>
+              </li>
+            </ul>
+            <div class="kit-note">
+              Точную стоимость пакета указываем в индивидуальном предложении.
+            </div>
+          </article>
+
+          <!-- KIT 3 -->
+          <article class="kit-card kit-card--reg">
+            <div>
+              <span class="format-pill format-pill--red"><span class="format-pill-dot" aria-hidden="true"></span>Региональное партнёрство</span>
+              <h3>Расширенный пакет</h3>
+              <div class="kit-price num" style="color:#ff7b82; margin-top:8px;">100 тыс. ₽</div>
+            </div>
+            <ul class="kit-list">
+              <li>
+                <svg class="kit-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4L16 6" stroke="#ff3b45" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Всё из стандартного пакета (карта, картридер, пост активации, пломбираторы, пломбы)</span>
+              </li>
+              <li>
+                <svg class="kit-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2.5" y="5" width="15" height="10" rx="1.5" stroke="#ff3b45" stroke-width="1.6"/><rect x="5" y="8" width="6" height="4" rx="0.5" stroke="#ff3b45" stroke-width="1.2"/><circle cx="14.2" cy="10" r="1.2" fill="#ff3b45"/></svg>
+                <span>Тахографы в поставке</span>
+              </li>
+              <li>
+                <svg class="kit-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3l6 3v5c0 3.2-2.6 5.4-6 6.5-3.4-1.1-6-3.3-6-6.5V6l6-3z" stroke="#ff3b45" stroke-width="1.6"/></svg>
+                <span>Блоки СКЗИ в поставке</span>
+              </li>
+              <li>
+                <svg class="kit-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4L16 6" stroke="#38b87c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Обучение, техподдержка и рекламный пакет</span>
+              </li>
+            </ul>
+            <div class="kit-note">
+              Точный состав поставки тахографов и блоков СКЗИ уточняется в индивидуальном предложении.
+            </div>
+          </article>
+        </div>
+
+        <div class="shared-boxes">
+          <div class="shared-card">
+            <h3>Что нужно с вашей стороны</h3>
+            <p style="font-size:14px; color:var(--ink-secondary);">Минимальный набор оргтехники одинаков для обоих форматов:</p>
+            <div class="chip-list">
+              <span class="chip">Ноутбук</span>
+              <span class="chip">Принтер</span>
+            </div>
+            <p style="font-size:12.5px; color:var(--muted);">Дополнительно для калибровочной точки нужна площадка, куда заезжают сторонние грузовые автомобили.</p>
+          </div>
+
+          <div class="shared-card">
+            <h3>Обучение, поддержка и рекламный пакет (включены в оба формата)</h3>
+            <div class="chip-list">
+              <span class="chip">Одностраничный сайт</span>
+              <span class="chip">Яндекс Карты и 2ГИС</span>
+              <span class="chip">Одно объявление на Авито</span>
+              <span class="chip">Шаблоны КП, визиток и баннеров</span>
+              <span class="chip">Обучение и техподдержка</span>
+            </div>
+            <p style="font-size:12.5px; color:var(--muted);">
+              В региональном партнёрстве при первых установках консультирует техподдержка. <strong>Платное размещение и продвижение оплачиваются отдельно.</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TIMELINES, THRESHOLDS & HONEST RULES ================= -->
+    <section class="section section--alt" id="rules" aria-labelledby="rules-title">
+      <div class="wrap">
+        <div class="section-header">
+          <h2 id="rules-title">Сроки, пороги оборота и честные оговорки</h2>
+          <p>Все правила, которые обычно прячут в мелкий шрифт договора, вынесены сюда наглядно: как считаются сроки запуска, когда включается минимальный оборот и как работает защита города.</p>
+        </div>
+
+        <div class="rules-stack">
+          <!-- TIMELINE VISUAL -->
+          <div class="timeline-box">
+            <div class="timeline-head">
+              <h3>Ориентиры запуска от подписания договора и оплаты</h3>
+              <span>Сроки отсчитываются от одной даты и не суммируются</span>
+            </div>
+
+            <div class="timeline-tracks">
+              <div class="track">
+                <div class="track-name" style="color:var(--amber-bright)">
+                  Калибровочная точка
+                  <small>Запуск ~2 нед · выручка ~1 мес</small>
+                </div>
+                <div class="track-rail" aria-label="Калибровочная точка: технический запуск 2 недели, ориентир выхода на стабильную выручку 1 месяц от даты подписания договора">
+                  <div class="track-bar track-bar--cal-total">Стабильная выручка: ~1 мес</div>
+                  <div class="track-bar track-bar--cal-launch">Техзапуск: ~2 нед</div>
+                </div>
+              </div>
+
+              <div class="track">
+                <div class="track-name" style="color:#ff7b82">
+                  Региональное партнёрство
+                  <small>Запуск ~1 мес · выручка ~2 мес</small>
+                </div>
+                <div class="track-rail" aria-label="Региональное партнёрство: технический запуск 1 месяц, ориентир выхода на стабильную выручку 2 месяца от даты подписания договора">
+                  <div class="track-bar track-bar--reg-total">Стабильная выручка: ~2 мес</div>
+                  <div class="track-bar track-bar--reg-launch">Техзапуск: ~1 мес</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="track-axis" aria-hidden="true">
+              <span>Договор и оплата</span>
+              <span>2 недели</span>
+              <span>1 месяц</span>
+              <span>2 месяца</span>
+            </div>
+          </div>
+
+          <!-- TURNOVER & CITY PROTECTION -->
+          <div class="timeline-box">
+            <div class="timeline-head">
+              <h3>Оборот и защита города (только для регионального партнёрства)</h3>
+              <span>Для калибровочной точки минимального оборота нет</span>
+            </div>
+
+            <div class="zones-grid">
+              <div class="zone-card zone-card--grace">
+                <span class="zone-kicker">Месяцы 1–6 · Развитие точки</span>
+                <div class="zone-metric">Без минимума</div>
+                <p>Первые шесть месяцев отведены на раскачку и набор клиентской базы — условие минимального оборота в этот период не действует.</p>
+              </div>
+
+              <div class="zone-card zone-card--min">
+                <span class="zone-kicker">С 7-го месяца · Порог активности</span>
+                <div class="zone-metric num">&lt; 200 000 ₽ × 2 мес</div>
+                <p>Оборот ниже 200 000 ₽ в каждом из двух месяцев подряд — основание для прекращения сотрудничества. Первые месяцы, которые могут дать такое основание, — 7-й и 8-й.</p>
+              </div>
+
+              <div class="zone-card zone-card--protect">
+                <span class="zone-kicker">Ежемесячно · Защита города</span>
+                <div class="zone-metric num">&ge; 1 000 000 ₽ / мес</div>
+                <p>FTNET не подключает новых региональных партнёров в вашем городе. Действующие продолжают работать; калибровочные точки подключаются без этого ограничения. После первого месяца ниже порога защита снимается, при повторном достижении — восстанавливается.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- HONEST RULES GRID -->
+          <div class="honest-grid">
+            <div class="honest-item">
+              <h4>Спрос и выручка не гарантируются</h4>
+              <p>Количество заказов, срок выхода на стабильную выручку и её размер зависят от вашей площадки, города и работы с клиентами. В калибровочной точке близость трассы и собственный автопарк сами по себе не гарантируют спрос.</p>
+            </div>
+
+            <div class="honest-item">
+              <h4>Остаток после роялти ≠ чистая прибыль</h4>
+              <p>И 2 800–4 300 ₽ с калибровки, и 28 000 ₽ со сделки 100 000 ₽, и 715 000 ₽ в примере за три месяца — это остаток до ваших собственных расходов (аренда, зарплата, продвижение) и налогов.</p>
+            </div>
+
+            <div class="honest-item">
+              <h4>Платное продвижение — отдельно</h4>
+              <p>FTNET даёт базовый рекламный пакет (одностраничный сайт, карточки в Яндекс Картах и 2ГИС, одно объявление на Авито, шаблоны). Бюджет на платное размещение и рекламу партнёр оплачивает сам.</p>
+            </div>
+
+            <div class="honest-item">
+              <h4>Переход с калибровочной точки на региональное партнёрство</h4>
+              <p>Если начнёте с калибровки и решите добавить установку, замену СКЗИ и карты водителей, потребуется оплатить пакет регионального партнёрства, переоформить договоры и получить дополнительное оборудование.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= REQUEST / LOCAL BRIEF BUILDER ================= -->
+    <section class="section" id="request" aria-labelledby="request-title">
+      <div class="wrap">
+        <div class="request-grid">
+          <div class="request-info">
+            <h2 id="request-title">Обсудим ваш формат и площадку</h2>
+            <p>
+              Соберите параметры своей площадки в краткую карточку справа — её удобно скопировать и отправить менеджеру FTNET, чтобы сразу получить расчёт индивидуального пакета и обсудить перспективы спроса в вашем городе.
+            </p>
+            <div class="demo-notice" role="note">
+              <strong>Демонстрационная страница — отправка заявок отключена</strong>
+              Данные из конструктора остаются только в вашем браузере и никуда не передаются. Не вводите персональные данные (телефоны, ФИО, реквизиты).
+            </div>
+          </div>
+
+          <form class="brief-form" id="brief-form" onsubmit="return false;">
+            <div class="field-grid">
+              <div class="field">
+                <label for="bf-format">Интересующий формат</label>
+                <select id="bf-format">
+                  <option value="Калибровочная точка (вход 1 500 ₽, роялти 700 ₽)">Калибровочная точка (1 500 ₽)</option>
+                  <option value="Региональное партнёрство — Стандарт (40–50 тыс. ₽, роялти 12%)" selected>Региональное · Стандарт (40–50 тыс. ₽)</option>
+                  <option value="Региональное партнёрство — Расширенный (100 тыс. ₽, роялти 12%)">Региональное · Расширенный (100 тыс. ₽)</option>
+                  <option value="Нужна помощь в выборе формата">Нужна помощь в выборе</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="bf-base">Текущая ситуация</label>
+                <select id="bf-base">
+                  <option value="Действующее грузовое СТО / шиномонтаж / стоянка">Грузовое СТО / шиномонтаж / стоянка</option>
+                  <option value="Действующий смежный бизнес">Действующий смежный бизнес</option>
+                  <option value="Новое дело с нуля">Запуск нового дела с нуля</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-grid">
+              <div class="field">
+                <label for="bf-city">Город или регион</label>
+                <input type="text" id="bf-city" placeholder="Например, Воронеж" maxlength="60">
+              </div>
+
+              <div class="field">
+                <label for="bf-equip">Ноутбук и принтер</label>
+                <select id="bf-equip">
+                  <option value="Уже есть на площадке">Уже есть на площадке</option>
+                  <option value="Приобретём к запуску">Приобретём к запуску</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="brief-preview" aria-live="polite">
+              <div class="brief-preview-head">
+                <span>Сводка параметров для обсуждения с FTNET</span>
+                <span>Локально в браузере</span>
+              </div>
+              <pre id="bf-output"></pre>
+            </div>
+
+            <div class="brief-actions">
+              <button type="button" class="btn btn-red" id="bf-copy">Скопировать сводку</button>
+              <a class="btn btn-ghost" href="#economics">Вернуться к расчёту</a>
+              <span class="copy-feedback" id="bf-feedback" role="status" aria-live="polite"></span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="#top" aria-label="FT.NET — наверх">
+            FT<span class="brand-dot" aria-hidden="true"></span>NET
+          </a>
+          <p style="font-size:13px; color:var(--muted); margin-top:12px; max-width:30ch;">
+            Партнёрские программы по тахографии: калибровочная точка и региональное партнёрство.
+          </p>
+        </div>
+
+        <nav aria-label="Разделы страницы">
+          <span class="footer-col-title">На этой странице</span>
+          <div class="footer-links">
+            <a href="#formats">Два формата партнёрства</a>
+            <a href="#matcher">Подбор под вашу задачу</a>
+            <a href="#economics">Экономика и расчёт за 3 месяца</a>
+            <a href="#compare">Полное сравнение условий</a>
+            <a href="#kits">Комплекты и поддержка</a>
+            <a href="#rules">Сроки, пороги и защита города</a>
+          </div>
+        </nav>
+
+        <nav aria-label="Направления FTNET">
+          <span class="footer-col-title">Направления FTNET</span>
+          <div class="footer-links">
+            <a href="#top" aria-current="page">Партнёрство по тахографии</a>
+            <span style="color:var(--muted);">Управление автопарком</span>
+            <span style="color:var(--muted);">Цифровые решения</span>
+            <span style="color:var(--muted);">Карта партнёров</span>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-meta">
+        <span>Концепт обновлённого раздела «Партнёрство» FTNET. Все условия, цифры и оговорки перенесены без искажений из исходных материалов.</span>
+        <span>Автономная HTML-версия без внешних зависимостей.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var fmtRub = function (n) {
+        return Math.round(n).toLocaleString('ru-RU') + ' ₽';
+      };
+
+      var fmtPct = function (n) {
+        return n.toFixed(1).replace('.', ',') + '%';
+      };
+
+      /* ---- Mobile menu ---- */
+      var menuToggle = document.getElementById('menu-toggle');
+      var primaryNav = document.getElementById('primary-nav');
+      if (menuToggle && primaryNav) {
+        menuToggle.addEventListener('click', function () {
+          var isOpen = primaryNav.classList.toggle('is-open');
+          menuToggle.setAttribute('aria-expanded', String(isOpen));
+        });
+        primaryNav.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            primaryNav.classList.remove('is-open');
+            menuToggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      /* ---- Active nav highlight on scroll ---- */
+      var navLinks = Array.prototype.slice.call(document.querySelectorAll('#primary-nav a'));
+      var trackedSections = navLinks
+        .map(function (a) { return document.querySelector(a.getAttribute('href')); })
+        .filter(Boolean);
+
+      if ('IntersectionObserver' in window && trackedSections.length) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              var id = '#' + entry.target.id;
+              navLinks.forEach(function (a) {
+                a.classList.toggle('is-active', a.getAttribute('href') === id);
+              });
+            }
+          });
+        }, { rootMargin: '-25% 0px -65% 0px' });
+        trackedSections.forEach(function (sec) { io.observe(sec); });
+      }
+
+      /* ---- Scenario matcher ---- */
+      var scenarios = {
+        sto: {
+          theme: 'amber',
+          tab: 'cal',
+          badge: 'Рекомендуемый формат · Калибровочная точка',
+          title: 'Калибровочная точка',
+          desc: 'Самый быстрый способ протестировать спрос на вашей площадке: вход 1 500 ₽, без минимального оборота и с самостоятельным приёмом оплаты. Вы платите FTNET 700 ₽ только за реально выполненные калибровки по ежемесячной выгрузке карты мастерской.',
+          caveat: '<strong>Честная оговорка FTNET:</strong> перед подключением обсудим вашу площадку и обращения клиентов. Близость трассы и собственный автопарк сами по себе не гарантируют спрос на калибровку.',
+          points: [
+            'Вход: 1 500 ₽ (карта мастерской + картридер)',
+            'От вас: ноутбук и принтер',
+            'Если позже захотите ставить тахографы и менять СКЗИ — можно перейти в региональное партнёрство'
+          ],
+          ctaText: 'Открыть расчёт калибровки',
+          ctaClass: 'btn btn-amber btn-sm',
+          briefFormat: 'Калибровочная точка (вход 1 500 ₽, роялти 700 ₽)',
+          briefBase: 'Действующее грузовое СТО / шиномонтаж / стоянка'
+        },
+        expand: {
+          theme: 'red',
+          tab: 'reg',
+          badge: 'Рекомендуемый формат · Региональное партнёрство',
+          title: 'Региональное партнёрство (новое направление)',
+          desc: 'Позволяет обслуживать все 4 типа запросов у себя: калибровку, установку тахографов, замену блоков СКЗИ и выдачу карт водителей. Все сделки проходят через юрлицо FTNET, роялти 12% со всей оплаты клиента.',
+          caveat: '<strong>Обратите внимание на пороги:</strong> первые 6 месяцев минимального оборота нет; с 7-го месяца оборот ниже 200 000 ₽ два месяца подряд даёт основание прекратить сотрудничество. При обороте от 1 млн ₽/мес действует защита города от новых рег. партнёров.',
+          points: [
+            'Стандартный пакет: 40–50 тыс. ₽; расширенный с тахографами и СКЗИ — 100 тыс. ₽',
+            'Остаток после оборудования и 12% сразу доступен к выводу с внутреннего баланса',
+            'При первых установках консультирует техподдержка FTNET'
+          ],
+          ctaText: 'Открыть расчёт за 3 месяца',
+          ctaClass: 'btn btn-red btn-sm',
+          briefFormat: 'Региональное партнёрство — Стандарт (40–50 тыс. ₽, роялти 12%)',
+          briefBase: 'Действующий смежный бизнес'
+        },
+        newbiz: {
+          theme: 'red',
+          tab: 'reg',
+          badge: 'Рекомендуемый формат · Региональное партнёрство',
+          title: 'Региональное партнёрство (новое дело)',
+          desc: 'Подходит для старта с нуля: FTNET даёт комплект оборудования, обучение, консультации техподдержки при первых установках и базовый рекламный пакет (сайт, Яндекс Карты, 2ГИС, Авито, шаблоны).',
+          caveat: '<strong>Честная оговорка FTNET:</strong> ориентир техзапуска — 1 месяц, выхода на стабильную выручку — 2 месяца от договора и оплаты (сроки не суммируются). Объём заказов и размер выручки не гарантируются; платное продвижение оплачивается отдельно.',
+          points: [
+            'Полный спектр услуг: установка, СКЗИ, калибровка, карты водителей',
+            '6 месяцев на развитие точки без условия минимального оборота',
+            'От вас: ноутбук, принтер и готовность развивать поток клиентов'
+          ],
+          ctaText: 'Открыть расчёт за 3 месяца',
+          ctaClass: 'btn btn-red btn-sm',
+          briefFormat: 'Региональное партнёрство — Расширенный (100 тыс. ₽, роялти 12%)',
+          briefBase: 'Новое дело с нуля'
+        }
+      };
+
+      var scBtns = document.querySelectorAll('.scenario-btn');
+      var scOut = document.getElementById('scenario-output');
+      var scBadge = document.getElementById('sc-badge');
+      var scBadgeText = document.getElementById('sc-badge-text');
+      var scTitle = document.getElementById('sc-title');
+      var scDesc = document.getElementById('sc-desc');
+      var scCaveat = document.getElementById('sc-caveat');
+      var scPoints = document.getElementById('sc-points');
+      var scCta = document.getElementById('sc-cta');
+      var cardCal = document.getElementById('card-cal');
+      var cardReg = document.getElementById('card-reg');
+
+      function applyScenario(key, syncBrief) {
+        var data = scenarios[key];
+        if (!data) return;
+
+        scBtns.forEach(function (btn) {
+          btn.setAttribute('aria-pressed', String(btn.getAttribute('data-scenario') === key));
+        });
+
+        scOut.className = 'scenario-result ' + (data.theme === 'amber' ? 'scenario-result--amber' : 'scenario-result--red');
+        scBadge.className = 'format-pill ' + (data.theme === 'amber' ? 'format-pill--amber' : 'format-pill--red');
+        scBadgeText.textContent = data.badge;
+        scTitle.textContent = data.title;
+        scDesc.textContent = data.desc;
+        scCaveat.innerHTML = data.caveat;
+        scPoints.innerHTML = data.points.map(function (pt) { return '<li>' + pt + '</li>'; }).join('');
+        scCta.textContent = data.ctaText;
+        scCta.className = data.ctaClass;
+        scCta.setAttribute('data-jump-tab', data.tab);
+
+        if (cardCal && cardReg) {
+          cardCal.classList.toggle('is-highlighted-cal', data.theme === 'amber');
+          cardReg.classList.toggle('is-highlighted-reg', data.theme === 'red');
+        }
+
+        if (syncBrief) {
+          var bfFormat = document.getElementById('bf-format');
+          var bfBase = document.getElementById('bf-base');
+          if (bfFormat) bfFormat.value = data.briefFormat;
+          if (bfBase) bfBase.value = data.briefBase;
+          updateBrief();
+        }
+      }
+
+      scBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyScenario(btn.getAttribute('data-scenario'), true);
+        });
+      });
+
+      /* ---- Economics Tabs ---- */
+      var econTabs = document.querySelectorAll('.econ-tab');
+      var panelReg = document.getElementById('panel-reg');
+      var panelCal = document.getElementById('panel-cal');
+
+      function switchEconTab(tabKey) {
+        econTabs.forEach(function (tab) {
+          var active = tab.getAttribute('data-tab') === tabKey;
+          tab.setAttribute('aria-selected', String(active));
+        });
+        if (panelReg) panelReg.hidden = tabKey !== 'reg';
+        if (panelCal) panelCal.hidden = tabKey !== 'cal';
+      }
+
+      econTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          switchEconTab(tab.getAttribute('data-tab'));
+        });
+      });
+
+      document.querySelectorAll('[data-jump-tab]').forEach(function (link) {
+        link.addEventListener('click', function () {
+          var targetTab = link.getAttribute('data-jump-tab');
+          if (targetTab) switchEconTab(targetTab);
+        });
+      });
+
+      /* ---- Regional 3-month interactive calculator (exact FTNET unit figures) ---- */
+      var slInst = document.getElementById('sl-inst');
+      var slSkzi = document.getElementById('sl-skzi');
+      var slRcal = document.getElementById('sl-rcal');
+      var regReset = document.getElementById('reg-reset');
+
+      function updateRegCalc() {
+        var nInst = Number(slInst.value);
+        var nSkzi = Number(slSkzi.value);
+        var nRcal = Number(slRcal.value);
+
+        document.getElementById('val-inst').textContent = nInst + ' шт';
+        document.getElementById('val-skzi').textContent = nSkzi + ' шт';
+        document.getElementById('val-rcal').textContent = nRcal + ' шт';
+
+        var isBaseline = (nInst === 32 && nSkzi === 55 && nRcal === 30);
+        document.getElementById('reg-mode-label').textContent = isBaseline
+          ? 'Базовый пример FTNET'
+          : 'Пользовательская прикидка по ценам примера FTNET';
+
+        /* Unit prices & equipment costs derived directly from FTNET 3-month spec:
+           Install: 55 000 ₽ price, 38 500 ₽ equipment (32 * 38 500 = 1 232 000)
+           SKZI:    32 000 ₽ price, 22 600 ₽ equipment (55 * 22 600 = 1 243 000)
+           Calib:    3 500 ₽ price,      0 ₽ equipment, 12% royalty */
+        var instRev = nInst * 55000;
+        var instEq = nInst * 38500;
+        var instRoy = instRev * 0.12;
+        var instNet = instRev - instEq - instRoy;
+
+        var skziRev = nSkzi * 32000;
+        var skziEq = nSkzi * 22600;
+        var skziRoy = skziRev * 0.12;
+        var skziNet = skziRev - skziEq - skziRoy;
+
+        var rcalRev = nRcal * 3500;
+        var rcalRoy = rcalRev * 0.12;
+        var rcalNet = rcalRev - rcalRoy;
+
+        var totRev = instRev + skziRev + rcalRev;
+        var totEq = instEq + skziEq;
+        var totRoy = instRoy + skziRoy + rcalRoy;
+        var totNet = instNet + skziNet + rcalNet;
+        var avgMo = totRev / 3;
+
+        document.getElementById('t-inst-n').textContent = nInst;
+        document.getElementById('t-inst-rev').textContent = fmtRub(instRev);
+        document.getElementById('t-inst-eq').textContent = fmtRub(instEq);
+        document.getElementById('t-inst-roy').textContent = fmtRub(instRoy);
+        document.getElementById('t-inst-net').textContent = fmtRub(instNet);
+
+        document.getElementById('t-skzi-n').textContent = nSkzi;
+        document.getElementById('t-skzi-rev').textContent = fmtRub(skziRev);
+        document.getElementById('t-skzi-eq').textContent = fmtRub(skziEq);
+        document.getElementById('t-skzi-roy').textContent = fmtRub(skziRoy);
+        document.getElementById('t-skzi-net').textContent = fmtRub(skziNet);
+
+        document.getElementById('t-rcal-n').textContent = nRcal;
+        document.getElementById('t-rcal-rev').textContent = fmtRub(rcalRev);
+        document.getElementById('t-rcal-roy').textContent = fmtRub(rcalRoy);
+        document.getElementById('t-rcal-net').textContent = fmtRub(rcalNet);
+
+        document.getElementById('t-tot-rev').textContent = fmtRub(totRev);
+        document.getElementById('t-tot-eq').textContent = fmtRub(totEq);
+        document.getElementById('t-tot-roy').textContent = fmtRub(totRoy);
+        document.getElementById('t-tot-net').textContent = fmtRub(totNet);
+
+        document.getElementById('reg-rev').textContent = fmtRub(totRev);
+        document.getElementById('reg-rev-mo').textContent = '~' + fmtRub(avgMo) + ' / мес';
+        document.getElementById('reg-deduct').textContent = fmtRub(totEq + totRoy);
+        document.getElementById('reg-roy-sub').textContent = 'Роялти 12%: ' + fmtRub(totRoy);
+        document.getElementById('reg-net').textContent = fmtRub(totNet);
+
+        var eqPct = totRev > 0 ? (totEq / totRev) * 100 : 0;
+        var royPct = totRev > 0 ? (totRoy / totRev) * 100 : 0;
+        var netPct = totRev > 0 ? (totNet / totRev) * 100 : 0;
+
+        document.getElementById('bar-reg-eq').style.width = eqPct + '%';
+        document.getElementById('bar-reg-roy').style.width = royPct + '%';
+        document.getElementById('bar-reg-net').style.width = netPct + '%';
+        document.getElementById('pct-reg-eq').textContent = fmtPct(eqPct);
+        document.getElementById('pct-reg-net').textContent = fmtPct(netPct);
+
+        document.getElementById('reg-avg-mo').textContent = fmtRub(avgMo) + ' / мес';
+        var pill = document.getElementById('reg-threshold-pill');
+        if (avgMo >= 1000000) {
+          pill.className = 'threshold-pill threshold-pill--protected';
+          pill.textContent = 'Порог защиты города пройден (≥ 1 млн ₽/мес)';
+        } else if (avgMo >= 200000) {
+          pill.className = 'threshold-pill threshold-pill--active';
+          pill.textContent = 'Выше минимума с 7-го мес (200 тыс.), но ниже защиты города';
+        } else {
+          pill.className = 'threshold-pill threshold-pill--risk';
+          pill.textContent = 'Ниже порога 200 тыс. ₽/мес (с 7-го мес — риск прекращения)';
+        }
+      }
+
+      [slInst, slSkzi, slRcal].forEach(function (el) {
+        if (el) el.addEventListener('input', updateRegCalc);
+      });
+
+      if (regReset) {
+        regReset.addEventListener('click', function () {
+          slInst.value = 32;
+          slSkzi.value = 55;
+          slRcal.value = 30;
+          updateRegCalc();
+        });
+      }
+
+      /* ---- Calibration point calculator ---- */
+      var slCalPrice = document.getElementById('sl-cal-price');
+      var slCalQty = document.getElementById('sl-cal-qty');
+
+      function updateCalCalc() {
+        var price = Number(slCalPrice.value);
+        var qty = Number(slCalQty.value);
+        var unitRoy = 700;
+        var unitNet = Math.max(0, price - unitRoy);
+
+        var rev = price * qty;
+        var roy = unitRoy * qty;
+        var net = unitNet * qty;
+
+        var royPct = (unitRoy / price) * 100;
+        var netPct = 100 - royPct;
+
+        document.getElementById('val-cal-price').textContent = fmtRub(price);
+        document.getElementById('val-cal-qty').textContent = qty + ' шт';
+        document.getElementById('cal-unit-price').textContent = fmtRub(price);
+        document.getElementById('cal-unit-net').textContent = fmtRub(unitNet);
+        document.getElementById('pct-cal-roy').textContent = fmtPct(royPct);
+        document.getElementById('pct-cal-net').textContent = fmtPct(netPct);
+
+        document.getElementById('bar-cal-roy').style.width = royPct + '%';
+        document.getElementById('bar-cal-net').style.width = netPct + '%';
+
+        var priceTag = document.getElementById('cal-price-tag');
+        if (price >= 3500 && price <= 5000) {
+          priceTag.textContent = 'В рекомендуемом диапазоне FTNET (3 500–5 000 ₽)';
+          priceTag.style.color = 'var(--muted)';
+        } else if (price < 3500) {
+          priceTag.textContent = 'Ниже рекомендуемого диапазона FTNET';
+          priceTag.style.color = 'var(--amber-bright)';
+        } else {
+          priceTag.textContent = 'Выше рекомендуемого диапазона FTNET';
+          priceTag.style.color = 'var(--amber-bright)';
+        }
+
+        document.getElementById('cal-rev').textContent = fmtRub(rev);
+        document.getElementById('cal-roy').textContent = fmtRub(roy);
+        document.getElementById('cal-net').textContent = fmtRub(net);
+      }
+
+      [slCalPrice, slCalQty].forEach(function (el) {
+        if (el) el.addEventListener('input', updateCalCalc);
+      });
+
+      /* ---- Brief Builder ---- */
+      var bfFormat = document.getElementById('bf-format');
+      var bfBase = document.getElementById('bf-base');
+      var bfCity = document.getElementById('bf-city');
+      var bfEquip = document.getElementById('bf-equip');
+      var bfOutput = document.getElementById('bf-output');
+      var bfCopy = document.getElementById('bf-copy');
+      var bfFeedback = document.getElementById('bf-feedback');
+
+      function updateBrief() {
+        var cityVal = (bfCity.value || '').trim() || 'не указан';
+        var lines = [
+          'Запрос по партнёрству FTNET (тахография)',
+          '• Формат: ' + bfFormat.value,
+          '• Текущая площадка: ' + bfBase.value,
+          '• Город / регион: ' + cityVal,
+          '• Ноутбук и принтер: ' + bfEquip.value
+        ];
+        bfOutput.textContent = lines.join('\n');
+      }
+
+      [bfFormat, bfBase, bfCity, bfEquip].forEach(function (el) {
+        if (el) {
+          el.addEventListener('input', updateBrief);
+          el.addEventListener('change', updateBrief);
+        }
+      });
+
+      if (bfCopy) {
+        bfCopy.addEventListener('click', function () {
+          var text = bfOutput.textContent;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              bfFeedback.textContent = 'Сводка скопирована в буфер обмена.';
+            }, function () {
+              bfFeedback.textContent = 'Не удалось скопировать автоматически — выделите текст вручную.';
+            });
+          } else {
+            bfFeedback.textContent = 'Выделите и скопируйте текст сводки вручную.';
+          }
+        });
+      }
+
+      /* Initial render */
+      updateRegCalc();
+      updateCalCalc();
+      updateBrief();
+    })();
+  </script>
+</body>
+</html>
